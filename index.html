@@ -1,1006 +1,888 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TR BOUQUET — Premium Floral & Gift Artisan</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-rose: #be123c;
-            --primary-accent: #e11d48;
-            --rose-light: #fff1f2;
-            --rose-soft: #fecdd3;
-            --dark-heading: #0f172a;
-            --text-body: #475569;
-            --text-muted: #64748b;
-            --bg-body: #fafafa;
-            --white: #ffffff;
-            --border-color: #f1f5f9;
-            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-            --shadow-md: 0 12px 24px -4px rgba(15, 23, 42, 0.06);
-            --shadow-lg: 0 20px 32px -8px rgba(225, 29, 72, 0.12);
-            --radius-md: 12px;
-            --radius-lg: 20px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--text-body);
-            background-color: var(--bg-body);
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .container {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* --- Navigation Header --- */
-        .navbar {
-            background-color: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 80px;
-        }
-
-        .logo {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--dark-heading);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-        }
-
-        .logo span {
-            color: var(--primary-accent);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            align-items: center;
-            gap: 32px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-body);
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: var(--transition);
-            cursor: pointer;
-        }
-
-        .nav-links a:hover, .nav-links a.active-link {
-            color: var(--primary-accent);
-        }
-
-        /* --- Buttons --- */
-        .btn-primary, .btn-secondary, .btn-sm {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 26px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background-color: var(--primary-accent);
-            color: var(--white) !important;
-            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.25);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--primary-rose);
-            box-shadow: 0 6px 20px rgba(190, 18, 60, 0.35);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background-color: var(--white);
-            color: var(--dark-heading);
-            border: 1px solid #e2e8f0;
-        }
-
-        .btn-secondary:hover {
-            background-color: var(--rose-light);
-            border-color: var(--rose-soft);
-            color: var(--primary-rose);
-            transform: translateY(-2px);
-        }
-
-        .btn-sm {
-            padding: 8px 18px;
-            font-size: 0.85rem;
-            background-color: var(--dark-heading);
-            color: var(--white);
-        }
-
-        .btn-sm:hover {
-            background-color: var(--primary-accent);
-        }
-
-        /* --- Views System --- */
-        .view-section {
-            display: none;
-            min-height: 75vh;
-            padding: 40px 0;
-        }
-
-        .view-section.active {
-            display: block;
-        }
-
-        /* --- Sections Style (Beranda Scrollable Sections) --- */
-        .home-section {
-            padding: 70px 0;
-        }
-
-        .home-section-alt {
-            background-color: var(--white);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .hero {
-            padding: 60px 0;
-            background: radial-gradient(circle at 50% 0%, #fff1f2 0%, #fafafa 70%);
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 48px;
-            align-items: center;
-        }
-
-        .badge {
-            background-color: var(--white);
-            color: var(--primary-accent);
-            border: 1px solid var(--rose-soft);
-            padding: 6px 18px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            display: inline-block;
-            margin-bottom: 20px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .hero h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            color: var(--dark-heading);
-            line-height: 1.2;
-            margin-bottom: 20px;
-            letter-spacing: -1px;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--text-body);
-            margin-bottom: 32px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 16px;
-        }
-
-        .hero-image-wrapper {
-            position: relative;
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow-lg);
-            border: 4px solid var(--white);
-        }
-
-        .hero-image-wrapper img {
-            width: 100%;
-            height: 420px;
-            object-fit: cover;
-            display: block;
-        }
-
-        /* Text Block Grid Section */
-        .section-title {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--dark-heading);
-            letter-spacing: -0.5px;
-            margin-bottom: 16px;
-        }
-
-        .section-subtitle {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            max-width: 650px;
-            margin-bottom: 40px;
-        }
-
-        .text-grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 32px;
-        }
-
-        .text-card {
-            background: var(--white);
-            padding: 32px;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .text-card h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--dark-heading);
-            margin-bottom: 12px;
-        }
-
-        .text-card p {
-            font-size: 0.95rem;
-            color: var(--text-body);
-        }
-
-        /* Process Steps Section */
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 24px;
-        }
-
-        .step-box {
-            background: var(--bg-body);
-            padding: 28px 24px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-            position: relative;
-        }
-
-        .step-number {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--rose-soft);
-            margin-bottom: 12px;
-        }
-
-        .step-box h4 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--dark-heading);
-            margin-bottom: 8px;
-        }
-
-        .step-box p {
-            font-size: 0.9rem;
-            color: var(--text-body);
-        }
-
-        /* Testimonials Section */
-        .reviews-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-
-        .review-card {
-            background: var(--white);
-            padding: 28px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .stars {
-            color: #f59e0b;
-            margin-bottom: 12px;
-            font-size: 1.1rem;
-        }
-
-        .review-card p {
-            font-size: 0.95rem;
-            font-style: italic;
-            color: var(--text-body);
-            margin-bottom: 16px;
-        }
-
-        .review-author {
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: var(--dark-heading);
-        }
-
-        /* Banner CTA Section */
-        .banner-cta {
-            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-            padding: 60px 32px;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--rose-soft);
-            text-align: center;
-        }
-
-        .banner-cta h2 {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--dark-heading);
-            margin-bottom: 12px;
-        }
-
-        .banner-cta p {
-            font-size: 1.05rem;
-            color: var(--text-body);
-            max-width: 600px;
-            margin: 0 auto 28px;
-        }
-
-        /* --- Catalog Section --- */
-        .catalog-container {
-            padding: 20px 0;
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 28px;
-        }
-
-        .card {
-            background: var(--white);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--rose-soft);
-        }
-
-        .card-img {
-            height: 240px;
-            overflow: hidden;
-            position: relative;
-            background-color: var(--rose-light);
-        }
-
-        .card-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-        }
-
-        .card:hover .card-img img {
-            transform: scale(1.05);
-        }
-
-        .card-body {
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .category {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            color: var(--primary-accent);
-            font-weight: 800;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
-        }
-
-        .card-body h3 {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--dark-heading);
-            margin-bottom: 8px;
-        }
-
-        .card-body p {
-            font-size: 0.9rem;
-            color: var(--text-body);
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid var(--border-color);
-            padding-top: 16px;
-        }
-
-        .price {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: var(--dark-heading);
-        }
-
-        /* --- About Section --- */
-        .about-container {
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 20px 0;
-        }
-
-        .features-grid {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 24px;
-            text-align: left;
-            margin-top: 30px;
-        }
-
-        .features-grid li {
-            background-color: var(--white);
-            padding: 28px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-        }
-
-        .features-grid li:hover {
-            border-color: var(--rose-soft);
-            box-shadow: var(--shadow-md);
-            transform: translateY(-4px);
-        }
-
-        .features-grid strong {
-            color: var(--dark-heading);
-            display: block;
-            font-size: 1.15rem;
-            margin-bottom: 8px;
-        }
-
-        /* --- Consult Form View --- */
-        .consult-wrapper {
-            max-width: 750px;
-            margin: 0 auto;
-            padding: 20px 0;
-        }
-
-        .consult-card {
-            background: var(--white);
-            padding: 48px;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-color);
-        }
-
-        .consult-header {
-            text-align: center;
-            margin-bottom: 32px;
-        }
-
-        .consult-header h1 {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--dark-heading);
-            margin-bottom: 8px;
-        }
-
-        .consult-header p {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 700;
-            color: var(--dark-heading);
-            font-size: 0.925rem;
-            margin-bottom: 8px;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1px solid #cbd5e1;
-            border-radius: var(--radius-md);
-            font-family: inherit;
-            font-size: 0.95rem;
-            color: var(--dark-heading);
-            background-color: var(--white);
-            transition: var(--transition);
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-accent);
-            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15);
-        }
-
-        textarea.form-control {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        .btn-submit {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            padding: 14px;
-            border-radius: 50px;
-            background-color: #10b981;
-            color: var(--white);
-            border: none;
-            font-weight: 700;
-            font-size: 1.05rem;
-            cursor: pointer;
-            transition: var(--transition);
-            box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.3);
-            margin-top: 10px;
-        }
-
-        .btn-submit:hover {
-            background-color: #059669;
-            transform: translateY(-2px);
-        }
-
-        /* --- Footer --- */
-        footer {
-            background-color: var(--dark-heading);
-            color: var(--text-muted);
-            text-align: center;
-            padding: 32px 0;
-            font-size: 0.9rem;
-            border-top: 1px solid #1e293b;
-        }
-
-        /* --- Responsive Styles --- */
-        @media (max-width: 900px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-container {
-                flex-direction: column;
-                height: auto;
-                padding: 16px;
-                gap: 16px;
-            }
-
-            .nav-links {
-                gap: 16px;
-                width: 100%;
-                justify-content: center;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .consult-card {
-                padding: 36px 20px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f5ef">
+<title>NaRa Coffie | A Cup of Happiness</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#f8f5ef;
+  --white:#fffefa;
+  --brown:#38251d;
+  --coffee:#78533e;
+  --muted:#927b6b;
+  --line:#e9dfd3;
+  --accent:#b18a6b;
+  --green:#287b50;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
+
+body {
+  background:var(--cream);
+  color:var(--brown);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.6;
+}
+
+a { text-decoration:none; color:inherit; }
+button { font:inherit; cursor:pointer; }
+
+.container {
+  width:min(1120px,90%);
+  margin:auto;
+}
+
+.serif { font-family:'Playfair Display',serif; }
+
+/* NAVIGATION */
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(248,245,239,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:-1px;
+}
+
+.logo span { font-style:italic; color:var(--accent); }
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:35px;
+  font-size:14px;
+  color:var(--coffee);
+}
+
+.nav-links a:hover { color:var(--accent); }
+
+.nav-contact {
+  padding:11px 22px;
+  border:1px solid var(--brown);
+  border-radius:30px;
+  transition:.25s;
+}
+
+.nav-contact:hover {
+  background:var(--brown);
+  color:white;
+}
+
+.menu-toggle {
+  display:none;
+  border:0;
+  background:none;
+  font-size:25px;
+  color:var(--brown);
+}
+
+/* HERO */
+.hero {
+  padding:75px 0 95px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+  color:var(--coffee);
+  text-transform:uppercase;
+  margin-bottom:23px;
+}
+
+.eyebrow:before {
+  content:"";
+  width:30px;
+  height:1px;
+  background:var(--accent);
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,5vw,68px);
+  line-height:1.15;
+  font-weight:500;
+  letter-spacing:-1.5px;
+  margin-bottom:22px;
+}
+
+.hero h1 em {
+  color:var(--accent);
+  font-weight:500;
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:440px;
+  font-size:15px;
+  line-height:1.9;
+  margin-bottom:32px;
+}
+
+.primary-btn {
+  display:inline-block;
+  padding:15px 27px;
+  background:var(--brown);
+  color:white;
+  border-radius:5px;
+  font-size:13px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.primary-btn:hover {
+  background:var(--coffee);
+  transform:translateY(-3px);
+}
+
+.hero-image {
+  height:490px;
+  position:relative;
+}
+
+.hero-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:180px 180px 8px 8px;
+}
+
+.image-caption {
+  position:absolute;
+  bottom:25px;
+  left:-30px;
+  background:var(--white);
+  padding:18px 25px;
+  box-shadow:0 10px 30px #38251d15;
+}
+
+.image-caption strong {
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+}
+
+.image-caption small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* FEATURES */
+.features {
+  background:#eee5da;
+  padding:26px 0;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  text-align:center;
+  gap:20px;
+}
+
+.feature strong {
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+}
+
+.feature span {
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* ABOUT */
+.about {
+  padding:105px 0;
+  text-align:center;
+  max-width:780px;
+  margin:auto;
+}
+
+.section-label {
+  font-size:11px;
+  color:var(--accent);
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:15px;
+}
+
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,4vw,44px);
+  font-weight:500;
+  line-height:1.25;
+  margin-bottom:23px;
+}
+
+.about p {
+  color:var(--muted);
+  font-size:15px;
+  line-height:2;
+  margin-bottom:15px;
+}
+
+/* MENU */
+.menu-section {
+  padding:90px 0 110px;
+  background:#f0e9df;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:48px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.menu-card {
+  background:var(--white);
+  border-radius:8px;
+  overflow:hidden;
+  transition:.3s;
+  border:1px solid #e9dfd3;
+}
+
+.menu-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 15px 35px #38251d12;
+}
+
+.menu-card img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+}
+
+.menu-info { padding:22px; }
+
+.menu-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.menu-top h3 {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  font-weight:600;
+}
+
+.price {
+  font-size:14px;
+  font-weight:700;
+  color:var(--accent);
+  white-space:nowrap;
+}
+
+.menu-info p {
+  font-size:12px;
+  color:var(--muted);
+  min-height:60px;
+  line-height:1.8;
+  margin-bottom:20px;
+}
+
+.add-btn {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--brown);
+  border-radius:5px;
+  background:transparent;
+  color:var(--brown);
+  font-size:12px;
+  font-weight:700;
+  transition:.25s;
+}
+
+.add-btn:hover {
+  background:var(--brown);
+  color:white;
+}
+
+.menu-note {
+  background:var(--brown);
+  color:white;
+  border-radius:8px;
+  padding:25px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:20px;
+}
+
+/* CART */
+.cart-bar {
+  position:fixed;
+  z-index:150;
+  bottom:20px;
+  left:50%;
+  transform:translate(-50%,150%);
+  width:min(950px,94%);
+  background:var(--brown);
+  color:white;
+  border-radius:12px;
+  padding:20px 25px;
+  box-shadow:0 12px 40px #0003;
+  transition:.35s;
+}
+
+.cart-bar.show { transform:translate(-50%,0); }
+
+.cart-layout {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.cart-summary small {
+  color:#c6b4a6;
+  font-size:11px;
+}
+
+.cart-summary strong {
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+}
+
+.cart-count {
+  font-size:11px;
+  color:#d2bba8;
+}
+
+.cart-items {
+  max-height:130px;
+  overflow-y:auto;
+  margin-top:10px;
+  font-size:12px;
+}
+
+.cart-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 0;
+  border-bottom:1px solid #ffffff20;
+}
+
+.cart-row .item-name { flex:1; }
+
+.qty-btn {
+  border:0;
+  border-radius:4px;
+  width:24px;
+  height:24px;
+  background:#70503d;
+  color:white;
+}
+
+.remove-btn {
+  border:0;
+  color:#ffb7a9;
+  background:transparent;
+  padding:4px;
+}
+
+.cart-form {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.cart-form input {
+  width:145px;
+  padding:12px;
+  border:0;
+  border-radius:5px;
+  outline:none;
+  font-size:12px;
+}
+
+.checkout-btn {
+  padding:12px 18px;
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.checkout-btn:hover { background:#216540; }
+
+/* CONTACT */
+.contact {
+  padding:80px 0;
+  background:var(--brown);
+  color:#fff;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:1.3fr 1fr 1fr;
+  gap:50px;
+}
+
+.footer-brand {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  margin-bottom:15px;
+}
+
+.footer-brand em { color:#c19c7b; }
+
+.contact h4 {
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:18px;
+}
+
+.contact p {
+  color:#c4b1a4;
+  font-size:13px;
+  line-height:2;
+}
+
+.footer-bottom {
+  text-align:center;
+  border-top:1px solid #ffffff20;
+  margin-top:55px;
+  padding-top:22px;
+  color:#bba89a;
+  font-size:11px;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px) {
+  .hero { gap:35px; }
+  .hero-image { height:390px; }
+  .menu-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-grid { gap:25px; }
+  .cart-layout { flex-direction:column; align-items:stretch; }
+  .cart-summary { text-align:center; }
+  .cart-form input { flex:1; min-width:120px; }
+  .cart-bar { max-height:75vh; overflow-y:auto; }
+}
+
+@media(max-width:600px) {
+  .nav { height:68px; }
+  .logo { font-size:24px; }
+  .menu-toggle { display:block; }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    width:100%;
+    background:var(--cream);
+    padding:20px;
+    flex-direction:column;
+    gap:20px;
+    border-bottom:1px solid var(--line);
+  }
+  .nav-links.open { display:flex; }
+
+  .hero {
+    grid-template-columns:1fr;
+    padding:55px 0 70px;
+    gap:40px;
+  }
+  .hero-content { text-align:center; }
+  .hero p { margin:0 auto 25px; }
+  .hero-image { height:370px; width:90%; margin:auto; }
+  .image-caption { left:-15px; }
+  .feature-grid { grid-template-columns:1fr; gap:18px; }
+  .about { padding:75px 0; }
+  .menu-section { padding:75px 0; }
+  .menu-grid { grid-template-columns:1fr; }
+  .menu-card img { height:240px; }
+  .footer-grid { grid-template-columns:1fr; text-align:center; gap:35px; }
+  .cart-bar { bottom:8px; padding:16px; }
+  .cart-form { flex-direction:column; }
+  .cart-form input { width:100%; }
+  .checkout-btn { width:100%; }
+}
+</style>
 </head>
+
 <body>
 
-    <!-- Header & Navigation -->
-    <header class="navbar">
-        <div class="container nav-container">
-            <a onclick="switchView('beranda')" class="logo">TR<span>BOUQUET</span> 🌸</a>
-            <nav>
-                <ul class="nav-links">
-                    <li><a id="nav-beranda" onclick="switchView('beranda')" class="active-link">Beranda</a></li>
-                    <li><a id="nav-katalog" onclick="switchView('katalog')">Katalog</a></li>
-                    <li><a id="nav-keunggulan" onclick="switchView('keunggulan')">Keunggulan</a></li>
-                    <li><a onclick="switchView('consult')" class="btn-primary">Konsultasi Desain</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">NaRa <span>Coffie.</span></a>
 
-    <!-- TAB 1: BERANDA (LENGKAP BISA DI-SCROLL PANJANG) -->
-    <section id="view-beranda" class="view-section active">
-        <!-- Main Hero -->
-        <div class="hero">
-            <div class="container">
-                <div class="hero-grid">
-                    <div class="hero-content">
-                        <span class="badge">✨ Handmade Floral & Gift Artisan</span>
-                        <h1>Rangkaian Buket Premium untuk Setiap Momen Berharga</h1>
-                        <p>Selamat datang di TR BOUQUET. Kami menghadirkan kreasi buket bunga segar, buket uang eksklusif, hingga rangkaian kustom penuh kehangatan yang dirancang khusus untuk menyampaikan perasaan terdalam Anda di setiap momen spesial.</p>
-                        <div class="hero-buttons">
-                            <button onclick="switchView('katalog')" class="btn-primary">Jelajahi Katalog</button>
-                            <button onclick="switchView('consult')" class="btn-secondary">Konsultasi Desain</button>
-                        </div>
-                    </div>
-                    <div class="hero-image-wrapper">
-                        <img src="https://cahayafloristmojokerto.com/wp-content/uploads/2024/03/buket-bunga-mawar-merah-besar-mojokerto.png" alt="TR Bouquet Hero">
-                    </div>
-                </div>
-            </div>
-        </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
 
-        <!-- Section 1: Philosophy & Story -->
-        <div class="home-section home-section-alt">
-            <div class="container">
-                <h2 class="section-title">Seni Merangkai Kebahagiaan</h2>
-                <p class="section-subtitle">Di TR BOUQUET, kami percaya bahwa setiap buket bukan sekadar hadiah biasa, melainkan ungkapan rasa cinta, apresiasi, dan ketulusan.</p>
-                <div class="text-grid-3">
-                    <div class="text-card">
-                        <h3>🌿 Kesegaran Kualitas Utama</h3>
-                        <p>Setiap tangkai bunga yang kami gunakan dipilih secara cermat dari perkebunan terbaik. Kami memastikan kesegaran bunga tetap terjaga sempurna saat sampai di tangan penerima.</p>
-                    </div>
-                    <div class="text-card">
-                        <h3>🎨 Sentuhan Estetika Kustom</h3>
-                        <p>Setiap detail buket dapat dipersonalisasi. Mulai dari pemilihan variasi warna kertas wrapping, paduan warna pita, hingga susunan bunga yang merefleksikan karakter penerima.</p>
-                    </div>
-                    <div class="text-card">
-                        <h3>✨ Kerapihan Presisi Tinggi</h3>
-                        <p>Dikerjakan oleh artisan buket berpengalaman yang mengutamakan kerapihan simetris, keamanan ikatan uang, hingga pengemasan akhir yang elegan dan aman.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#beranda">Beranda</a>
+      <a href="#tentang-kami">Tentang Kami</a>
+      <a href="#menu">Menu</a>
+      <a href="#kontak" class="nav-contact">Hubungi Kami</a>
+    </nav>
+  </div>
+</header>
 
-        <!-- Section 2: Special Occasions Guide -->
-        <div class="home-section">
-            <div class="container">
-                <h2 class="section-title">Momen Spesial Anda, Rangkaian Terbaik Kami</h2>
-                <p class="section-subtitle">Temukan inspirasi hadiah sempurna yang telah disesuaikan dengan berbagai momen berkesan dalam hidup Anda.</p>
-                <div class="text-grid-3">
-                    <div class="text-card">
-                        <h3>🎓 Kelulusan & Wisuda</h3>
-                        <p>Berikan ucapan selamat atas pencapaian luar biasa dengan paduan buket bunga segar atau buket uang yang dipadukan warna kelulusan favorit sahabat Anda.</p>
-                    </div>
-                    <div class="text-card">
-                        <h3>💍 Pernikahan & Anniversary</h3>
-                        <p>Ungkapkan kasih sayang mendalam pada pasangan menggunakan mawar merah premium yang melambangkan keabadian dan ketulusan cinta.</p>
-                    </div>
-                    <div class="text-card">
-                        <h3>🎂 Ulang Tahun & Kejutan Spesial</h3>
-                        <p>Buat hari kelahiran teman dan keluarga menjadi tak terlupakan melalui buket cokelat manis dan rangkaian uang unik sesuai usia perayaan.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+<main>
+<section class="container hero" id="beranda">
+  <div class="hero-content">
+    <div class="eyebrow">Welcome to NaRa Coffie</div>
 
-        <!-- Section 3: Simple Order Process -->
-        <div class="home-section home-section-alt">
-            <div class="container">
-                <h2 class="section-title">4 Langkah Mudah Pemesanan</h2>
-                <p class="section-subtitle">Proses praktis untuk mewujudkan buket impian Anda tanpa ribet.</p>
-                <div class="steps-grid">
-                    <div class="step-box">
-                        <div class="step-number">01</div>
-                        <h4>Pilih Kategori</h4>
-                        <p>Jelajahi katalog kami dan pilih jenis buket yang paling sesuai dengan kebutuhan Anda.</p>
-                    </div>
-                    <div class="step-box">
-                        <div class="step-number">02</div>
-                        <h4>Konsultasi Desain</h4>
-                        <p>Isi formulir konsultasi untuk menentukan warna wrapping, tema bunga, dan catatan ucapan.</p>
-                    </div>
-                    <div class="step-box">
-                        <div class="step-number">03</div>
-                        <h4>Konfirmasi via WA</h4>
-                        <p>Tim kami akan mengonfirmasi ketersediaan, perincian harga, dan estimasi waktu pengerjaan.</p>
-                    </div>
-                    <div class="step-box">
-                        <div class="step-number">04</div>
-                        <h4>Pengiriman / Ambil</h4>
-                        <p>Buket siap dikirim langsung ke lokasi tujuan atau siap diambil tepat waktu.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <h1>
+      Nikmati Secangkir
+      <em>Ketenangan.</em>
+    </h1>
 
-        <!-- Section 4: Customer Testimonials -->
-        <div class="home-section">
-            <div class="container">
-                <h2 class="section-title">Kata Mereka tentang TR BOUQUET</h2>
-                <p class="section-subtitle">Kepercayaan dan kepuasan pelanggan adalah motivasi terbesar kami dalam berkarya.</p>
-                <div class="reviews-grid">
-                    <div class="review-card">
-                        <div class="stars">★★★★★</div>
-                        <p>"Buket uangnya rapi banget dan bunganya benar-benar segar! Pengerjaannya cepat meski saya pesan mendadak untuk acara wisuda sahabat. Sangat memuaskan!"</p>
-                        <div class="review-author">— Anisa Rahmawati</div>
-                    </div>
-                    <div class="review-card">
-                        <div class="stars">★★★★★</div>
-                        <p>"Kertas wrapping-nya eksklusif dan kombinasi warnanya pas banget sesuai keinginan saya. Pasangan saya suka sekali waktu terima di hari anniversary."</p>
-                        <div class="review-author">— Dimas Pratama</div>
-                    </div>
-                    <div class="review-card">
-                        <div class="stars">★★★★★</div>
-                        <p>"Pelayanan ramah banget dari awal konsultasi di WhatsApp sampai barang diterima. Kartu ucapannya juga dicetak sangat rapi. Recommended bgt!"</p>
-                        <div class="review-author">— Rizky Febrian</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <p>
+      Setiap tegukan punya cerita. Nikmati kopi berkualitas
+      dari biji nusantara pilihan, diracik dengan sepenuh hati
+      untuk menemani hari-harimu.
+    </p>
 
-        <!-- Section 5: Call to Action Banner -->
-        <div class="home-section">
-            <div class="container">
-                <div class="banner-cta">
-                    <h2>Siap Mempersembahkan Hadiah Terbaik?</h2>
-                    <p>Konsultasikan ide buket kustom Anda sekarang juga bersama tim artisan TR BOUQUET.</p>
-                    <button onclick="switchView('consult')" class="btn-primary" style="padding: 16px 36px; font-size: 1.05rem;">
-                        ✨ Mulai Konsultasi Desain Sekarang
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
+    <a href="#menu" class="primary-btn">Jelajahi Menu Kami ↗</a>
+  </div>
 
-    <!-- TAB 2: KATALOG -->
-    <section id="view-katalog" class="view-section">
-        <div class="container catalog-container">
-            <div class="section-header">
-                <h2>Katalog Pilihan</h2>
-                <p>Temukan ide buket terbaik yang dirancang khusus dengan detail presisi</p>
-            </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1000&q=85" alt="Secangkir kopi NaRa">
+    <div class="image-caption">
+      <strong>A Little Cup of Happiness</strong>
+      <small>Good coffee, good mood.</small>
+    </div>
+  </div>
+</section>
 
-            <div class="cards-grid">
-                <!-- Card 1 -->
-                <article class="card">
-                    <div class="card-img">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEX5cMeTLRsoD0O0uKFa8DbJtS0VO_Pm6dHq_-cHgeDS9P5dCKc3wBTNVc&s=10" alt="Fresh Rose Bouquet">
-                    </div>
-                    <div class="card-body">
-                        <span class="category">Fresh Flower</span>
-                        <h3>Fresh Rose Bouquet</h3>
-                        <p>Mawar segar kualitas ekspor dengan penataan estetis dan kertas balut premium anti-air.</p>
-                        <div class="card-footer">
-                            <span class="price">Rp 150.000</span>
-                            <button onclick="switchView('consult', 'Fresh Rose Bouquet')" class="btn-sm">Pesan</button>
-                        </div>
-                    </div>
-                </article>
+<section class="features">
+  <div class="container feature-grid">
+    <div class="feature">
+      <strong>☕ Kopi Berkualitas</strong>
+      <span>Dipilih dari biji kopi terbaik</span>
+    </div>
+    <div class="feature">
+      <strong>♡ Dibuat dengan Hati</strong>
+      <span>Setiap racikan punya cerita</span>
+    </div>
+    <div class="feature">
+      <strong>✦ Suasana Nyaman</strong>
+      <span>Tempat terbaik untuk bersantai</span>
+    </div>
+  </div>
+</section>
 
-                <!-- Card 2 -->
-                <article class="card">
-                    <div class="card-img">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS48yWOMajBf6xxypefD8fz0hxOfrkat3lQd6KsCNIip4tkPeHwhOiSgqd2&s=10" alt="Classic Money Bouquet">
-                    </div>
-                    <div class="card-body">
-                        <span class="category">Money Bouquet</span>
-                        <h3>Classic Money Bouquet</h3>
-                        <p>Rangkaian buket uang rapi dan aman. Bebas menentukan nominal uang serta warna tema buket.</p>
-                        <div class="card-footer">
-                            <span class="price">Mulai Rp 100.000</span>
-                            <button onclick="switchView('consult', 'Classic Money Bouquet')" class="btn-sm">Pesan</button>
-                        </div>
-                    </div>
-                </article>
+<section class="container about" id="tentang-kami">
+  <div class="section-label">Our Story</div>
+  <h2 class="section-title">Lebih dari Sekadar Secangkir Kopi</h2>
 
-                <!-- Card 3 -->
-                <article class="card">
-                    <div class="card-img">
-                        <img src="https://kadoplus.com/wp-content/uploads/2023/08/buket-bunga-mawar-jakarta-valentine.jpg" alt="Sweet Snack Bouquet">
-                    </div>
-                    <div class="card-body">
-                        <span class="category">Snack & Gift</span>
-                        <h3>Sweet Snack Bouquet</h3>
-                        <p>Perpaduan cokelat impor dan kudapan favorit, dihias cantik untuk kejutan manis teman dan keluarga.</p>
-                        <div class="card-footer">
-                            <span class="price">Rp 85.000</span>
-                            <button onclick="switchView('consult', 'Sweet Snack Bouquet')" class="btn-sm">Pesan</button>
-                        </div>
-                    </div>
-                </article>
+  <p>
+    NaRa Coffie berawal dari kecintaan kami pada kopi lokal Indonesia.
+    Kami percaya bahwa setiap cangkir kopi memiliki ceritanya sendiri,
+    dari petani lokal hingga sampai ke tangan Anda.
+  </p>
 
-                <!-- Card 4 -->
-                <article class="card">
-                    <div class="card-img">
-                        <img src="https://outerbloom.com/cdn/shop/files/Rosalinda-Bouquet.jpg?v=1708930762&width=640" alt="Special Edition Bouquet">
-                    </div>
-                    <div class="card-body">
-                        <span class="category">Custom Gift</span>
-                        <h3>Special Edition Bouquet</h3>
-                        <p>Kombinasi eksklusif bunga dan hadiah pilihan untuk momen kelulusan dan hari istimewa.</p>
-                        <div class="card-footer">
-                            <span class="price">Rp 175.000</span>
-                            <button onclick="switchView('consult', 'Special Edition Bouquet')" class="btn-sm">Pesan</button>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
+  <p>
+    Dengan konsep kedai yang minimalis, hangat, dan sederhana,
+    kami ingin menciptakan ruang nyaman untuk beristirahat,
+    menyelesaikan pekerjaan, atau berbagi cerita bersama orang terdekat.
+  </p>
+</section>
 
-    <!-- TAB 3: KEUNGGULAN -->
-    <section id="view-keunggulan" class="view-section">
-        <div class="container about-container">
-            <div class="section-header">
-                <h2>Mengapa Memilih TR BOUQUET?</h2>
-                <p>Komitmen kami dalam memberikan kualitas terbaik di setiap rangkaian</p>
-            </div>
-            <ul class="features-grid">
-                <li>
-                    <strong>🎨 Desain Kustom Sepenuhnya</strong>
-                    Bebas menyesuaikan warna wrapping, pita, hingga komposisi isi buket sesuai permintaan dan tema acara Anda.
-                </li>
-                <li>
-                    <strong>🌿 Bahan Berkualitas Tinggi</strong>
-                    Hanya menggunakan bunga segar pilihan serta bahan kemasan kelas premium yang tahan lama.
-                </li>
-                <li>
-                    <strong>⚡ Layanan Cepat (Express)</strong>
-                    Menerima pesanan mendadak (Same-day Delivery) tanpa mengurangi kualitas kerapihan dan detail.
-                </li>
-                <li>
-                    <strong>💌 Gratis Kartu Ucapan Premium</strong>
-                    Setiap pemesanan sudah termasuk kartu ucapan dicetak rapi dengan pesan personal Anda.
-                </li>
-            </ul>
-        </div>
-    </section>
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-label">Our Favorite</div>
+      <h2 class="section-title">Sajian Spesial Kami</h2>
+      <p>Temukan teman terbaik untuk menemani harimu.</p>
+    </div>
 
-    <!-- TAB 4: KONSULTASI / PEMESANAN -->
-    <section id="view-consult" class="view-section">
-        <div class="container consult-wrapper">
-            <div class="consult-card">
-                <div class="consult-header">
-                    <h1>Formulir Konsultasi Desain</h1>
-                    <p>Isi detail di bawah ini agar kami dapat merancang buket impian Anda dengan cepat.</p>
-                </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+</main>
 
-                <form id="consultForm" onsubmit="sendToWhatsApp(event)">
-                    <div class="form-group">
-                        <label for="nama">Nama Lengkap</label>
-                        <input type="text" id="nama" class="form-control" placeholder="Contoh: Siska Amelia" required>
-                    </div>
+<!-- KERANJANG -->
+<div class="cart-bar" id="cartBar">
+  <div class="cart-layout">
+    <div class="cart-summary">
+      <div class="cart-count" id="cartCount">0 item</div>
+      <strong id="cartTotal">Rp 0</strong>
+      <div class="cart-items" id="cartItems"></div>
+    </div>
 
-                    <div class="form-group">
-                        <label for="kategori">Pilihan Kategori / Jenis Buket</label>
-                        <select id="kategori" class="form-control" required>
-                            <option value="">Pilih Kategori...</option>
-                            <option value="Fresh Rose Bouquet">Fresh Rose Bouquet (Bunga Segar)</option>
-                            <option value="Classic Money Bouquet">Classic Money Bouquet (Buket Uang)</option>
-                            <option value="Sweet Snack Bouquet">Sweet Snack Bouquet (Buket Snack)</option>
-                            <option value="Special Edition Bouquet">Special Edition Bouquet (Custom Gift)</option>
-                        </select>
-                    </div>
+    <div class="cart-form">
+      <input id="buyerName" type="text" placeholder="Nama pemesan">
+      <input id="buyerNote" type="text" placeholder="No. meja / catatan">
+      <button class="checkout-btn" onclick="checkoutWhatsApp()">
+        Pesan via WhatsApp ↗
+      </button>
+    </div>
+  </div>
+</div>
 
-                    <div class="form-group">
-                        <label for="warna">Tema Warna & Nuansa</label>
-                        <input type="text" id="warna" class="form-control" placeholder="Contoh: Nuansa pink pastel, pita putih" required>
-                    </div>
+<footer class="contact" id="kontak">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">NaRa <em>Coffie.</em></div>
+        <p>
+          Menyajikan kopi dengan hati,
+          memberikan ruang untuk ketenangan
+          dalam gaya hidup minimalis.
+        </p>
+      </div>
 
-                    <div class="form-group">
-                        <label for="tanggal">Tanggal Acara / Pengambilan</label>
-                        <input type="date" id="tanggal" class="form-control" required>
-                    </div>
+      <div>
+        <h4>KUNJUNGI KAMI</h4>
+        <p>Jl. Depan Masjid Jami Dolok Masihul</p>
+        <p>Senin - Minggu</p>
+        <p>08:00 - 22:00 WIB</p>
+      </div>
 
-                    <div class="form-group">
-                        <label for="catatan">Catatan / Pesan Khusus (Opsional)</label>
-                        <textarea id="catatan" class="form-control" placeholder="Tuliskan isi kartu ucapan atau permintaan khusus lainnya di sini..."></textarea>
-                    </div>
+      <div>
+        <h4>HUBUNGI KAMI</h4>
+        <p>WhatsApp: +62 831-8521-2001</p>
+        <p>Instagram: NaRa Coffie</p>
+      </div>
+    </div>
 
-                    <button type="submit" class="btn-submit">
-                        <span>💬</span> Lanjutkan Konsultasi via WhatsApp
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
+    <div class="footer-bottom">
+      © 2026 NaRa Coffie. Made with love and coffee.
+    </div>
+  </div>
+</footer>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 TR BOUQUET. Crafted for your special moments.</p>
-        </div>
-    </footer>
+<script>
+const products = [
+  {
+    name:"Sanger",
+    price:10000,
+    description:"Kopi dengan cita rasa kuat berpadu dengan susu yang khas.",
+    image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700&q=80"
+  },
+  {
+    name:"Arenn Latte",
+    price:10000,
+    description:"Espresso, susu lembut, dan manis alami gula aren.",
+    image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700&q=80"
+  },
+  {
+    name:"Cappuccino",
+    price:13000,
+    description:"Espresso dan susu dengan busa lembut yang creamy.",
+    image:"https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=700&q=80"
+  },
+  {
+    name:"Caramel Latte",
+    price:15000,
+    description:"Perpaduan espresso, susu, dan karamel yang nikmat.",
+    image:"https://images.unsplash.com/photo-1534778101976-62847782c213?w=700&q=80"
+  },
+  {
+    name:"Americano",
+    price:10000,
+    description:"Kopi hitam dengan rasa khas yang ringan dan menyegarkan.",
+    image:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=700&q=80"
+  }
+];
 
-    <!-- JavaScript Logic -->
-    <script>
-        function switchView(viewName, selectedCategory = '') {
-            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active-link'));
+const cart = {};
 
-            const targetSection = document.getElementById('view-' + viewName);
-            if (targetSection) {
-                targetSection.classList.add('active');
-            }
+const formatRupiah = value =>
+  "Rp " + value.toLocaleString("id-ID");
 
-            const activeNav = document.getElementById('nav-' + viewName);
-            if (activeNav) {
-                activeNav.classList.add('active-link');
-            }
+const menuGrid = document.getElementById("menuGrid");
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+products.forEach(product => {
+  const card = document.createElement("article");
+  card.className = "menu-card";
 
-            if (viewName === 'consult' && selectedCategory) {
-                const selectDropdown = document.getElementById('kategori');
-                selectDropdown.value = selectedCategory;
-            }
-        }
+  card.innerHTML = `
+    <img src="${product.image}" alt="${product.name}" loading="lazy">
+    <div class="menu-info">
+      <div class="menu-top">
+        <h3>${product.name}</h3>
+        <span class="price">${formatRupiah(product.price)}</span>
+      </div>
+      <p>${product.description}</p>
+      <button class="add-btn" data-name="${product.name}">
+        + Tambah ke Pesanan
+      </button>
+    </div>
+  `;
 
-        function sendToWhatsApp(event) {
-            event.preventDefault();
+  menuGrid.appendChild(card);
+});
 
-            const nama = document.getElementById('nama').value;
-            const kategori = document.getElementById('kategori').value;
-            const warna = document.getElementById('warna').value;
-            const tanggal = document.getElementById('tanggal').value;
-            const catatan = document.getElementById('catatan').value || '-';
+menuGrid.addEventListener("click", event => {
+  const button = event.target.closest(".add-btn");
+  if (!button) return;
 
-            const phone = "6283876226002";
+  addItem(button.dataset.name);
+});
 
-            const message = `Halo TR BOUQUET, saya ingin konsultasi pemesanan buket:%0A%0A` +
-                            `*Nama:* ${nama}%0A` +
-                            `*Kategori:* ${kategori}%0A` +
-                            `*Tema Warna:* ${warna}%0A` +
-                            `*Tanggal Acara:* ${tanggal}%0A` +
-                            `*Catatan/Ucapan:* ${catatan}%0A%0A` +
-                            `Mohon bantuannya untuk detail dan ketersediaannya. Terima kasih!`;
+function addItem(name) {
+  if (!cart[name]) {
+    const product = products.find(p => p.name === name);
+    cart[name] = { price:product.price, qty:0 };
+  }
 
-            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
-        }
-    </script>
+  cart[name].qty++;
+  updateCart();
+}
+
+function changeQty(name, amount) {
+  if (!cart[name]) return;
+
+  cart[name].qty += amount;
+
+  if (cart[name].qty <= 0) {
+    delete cart[name];
+  }
+
+  updateCart();
+}
+
+function removeItem(name) {
+  delete cart[name];
+  updateCart();
+}
+
+function updateCart() {
+  const items = Object.entries(cart);
+  const count = items.reduce((sum,[name,item]) => sum + item.qty,0);
+
+  const total = items.reduce(
+    (sum,[name,item]) => sum + item.price * item.qty,0
+  );
+
+  document.getElementById("cartCount").textContent =
+    count + " item dalam keranjang";
+
+  document.getElementById("cartTotal").textContent =
+    formatRupiah(total);
+
+  document.getElementById("cartBar").classList.toggle("show",count > 0);
+
+  document.getElementById("cartItems").innerHTML =
+    items.map(([name,item]) => `
+      <div class="cart-row">
+        <span class="item-name">${name}</span>
+        <button class="qty-btn" onclick="changeQty('${name}',-1)">−</button>
+        <span>${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty('${name}',1)">+</button>
+        <span>${formatRupiah(item.price * item.qty)}</span>
+        <button class="remove-btn" onclick="removeItem('${name}')">✕</button>
+      </div>
+    `).join("");
+}
+
+function checkoutWhatsApp() {
+  const name = document.getElementById("buyerName").value.trim();
+  const note = document.getElementById("buyerNote").value.trim();
+
+  const items = Object.entries(cart);
+
+  if (!name) {
+    alert("Mohon isi nama pemesan terlebih dahulu!");
+    document.getElementById("buyerName").focus();
+    return;
+  }
+
+  if (items.length === 0) {
+    alert("Keranjang masih kosong!");
+    return;
+  }
+
+  let total = 0;
+
+  let message = "Halo NaRa Coffie! Saya ingin memesan:\n\n";
+
+  items.forEach(([product,item]) => {
+    const subtotal = item.price * item.qty;
+    total += subtotal;
+
+    message += `• ${product} (${item.qty}x) = ${formatRupiah(subtotal)}\n`;
+  });
+
+  message += `\n*Total: ${formatRupiah(total)}*`;
+  message += `\nNama: ${name}`;
+
+  if (note) {
+    message += `\nCatatan: ${note}`;
+  }
+
+  message += "\n\nTerima kasih!";
+
+  const phone = "6283185212001";
+
+  const url = "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url,"_blank");
+}
+
+// MOBILE NAVIGATION
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuToggle.textContent =
+    navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+  });
+});
+</script>
 
 </body>
 </html>
