@@ -85,14 +85,14 @@ const P=[
 {id:"matc",n:"Matcha Latte",c:"Non-Kopi",p:16000,e:"🍵",d:"Matcha pilihan dengan susu segar."},
 {id:"lemt",n:"Lemon Tea",c:"Non-Kopi",p:8000,e:"🍋",d:"Teh segar dengan perasan lemon."}];
 const CATS=["Semua","Kopi","Susu","Non-Kopi"];
-const IMG={sanger:"assets/products/sanger.webp",arenn:"assets/products/arenn-latte.webp",capp:"assets/products/cappuccino.webp",cara:"assets/products/caramel-latte.webp",amer:"assets/products/americano.webp",matc:"assets/products/matcha-latte.webp",lemt:"assets/products/lemon-tea.webp"};
+const IMG={sanger:"sanger.webp",arenn:"arenn-latte.webp",capp:"cappuccino.webp",cara:"caramel-latte.webp",amer:"americano.webp",matc:"matcha-latte.webp",lemt:"lemon-tea.webp"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp=n=>"Rp "+Number(n).toLocaleString("id-ID");
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem("nara_"+k))??d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem("nara_"+k,JSON.stringify(v))}catch(e){}};
 const st={tab:"menu",cat:"Semua",q:"",cart:[],fav:ld("fav",[]),mine:ld("mine",[]),
-set:{soldOut:{},bank:"BCA 000-000-000 a.n. NaRa Coffie",qris:"assets/payments/qris.webp"},orders:[],track:{},db:null,owner:false,vOk:false,busy:false,errs:{},
+set:{soldOut:{},bank:"BCA 000-000-000 a.n. NaRa Coffie",qris:"qris.webp"},orders:[],track:{},db:null,owner:false,vOk:false,busy:false,errs:{},
 ck:{type:"dine",table:"",name:"",wa:"",pay:"cash",voucher:"",note:""},m:null};
 const prod=id=>P.find(x=>x.id===id);
 const ip=i=>(prod(i.pid).p+SZ[i.size][1]+i.ads.reduce((s,a)=>s+AD[a][1],0))*i.q;
@@ -104,7 +104,7 @@ const paid=o=>o.payState==="ok"&&o.status>=0;
 
 /* ---------- views ---------- */
 function card(p){const so=st.set.soldOut[p.id],f=st.fav.includes(p.id);
-return `<article class="pc"><div class="pe"><img src="${IMG[p.id]}" alt="${esc(p.n)}" loading="lazy">${p.best?'<span class="tag">Best Seller</span>':''}<button class="fv" data-a="fav" data-i="${p.id}" aria-label="Favorit">${f?"♥":"♡"}</button></div>
+return `<article class="pc"><div class="pe"><img src="${IMG[p.id]}" alt="${esc(p.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1000&q=80'">${p.best?'<span class="tag">Best Seller</span>':''}<button class="fv" data-a="fav" data-i="${p.id}" aria-label="Favorit">${f?"♥":"♡"}</button></div>
 <div class="pi"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="pr"><span>${rp(p.p)}</span><button class="btn s" data-a="open" data-i="${p.id}" ${so?"disabled":""}>${so?"Habis":"+ Tambah"}</button></div></div></article>`}
 function grid(){let l=P.filter(p=>(st.cat==="Semua"||p.c===st.cat)&&p.n.toLowerCase().includes(st.q.toLowerCase()));
 if(st.tab==="fav")l=P.filter(p=>st.fav.includes(p.id));
